@@ -1,0 +1,16 @@
+{
+  "plugins": {
+    "gitsigns": {
+      "rev": "31d6fb2d618bca1482b9f274751ead5f03461408",
+      "src": "https://github.com/lewis6991/gitsigns.nvim"
+    },
+    "mini.files": {
+      "rev": "d08e8da87be8bf07d09245294821706afcca31cd",
+      "src": "https://github.com/echasnovski/mini.files"
+    },
+    "nvim-web-devicons": {
+      "rev": "0ca28b61a04fe7426cefbdd52c2647ef0e335b5f",
+      "src": "https://github.com/nvim-tree/nvim-web-devicons"
+    }
+  }
+}

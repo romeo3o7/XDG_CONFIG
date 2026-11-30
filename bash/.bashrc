@@ -1,0 +1,138 @@
+if [ -f /etc/bashrc ]; then
+    . /etc/bashrc
+fi
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
+    PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+fi
+export PATH="/home/romeo/opt/rust/.cargo/bin:$PATH"
+
+alias reload='source ~/.bashrc'
+alias ls='ls --color'
+alias lsa='ls -A --color'
+alias lla='ls -Alh --color'
+alias gis='git status'
+alias gic='git commit -a'
+alias bp='cat /sys/class/power_supply/BAT1/capacity'
+alias v-record='wf-recorder --audio=alsa_output.pci-0000_03_00.6.analog-stereo.monitor \
+	-c h264_vaapi -d /dev/dri/renderD128 -f /home/romeo/videos/recording/recording-$(date +%Y%m%d_%H%M%S).mkv'
+alias removeTemp="rm -fr ~/.config/mozilla/firefox//hrwn26ht.default-release/storage/default/*userContextId=6*; \
+sqlite3 ~/.config/mozilla/firefox/hrwn26ht.default-release/cookies.sqlite \"DELETE FROM moz_cookies WHERE originAttributes LIKE '%userContextId=6%';\" "
+alias clearFirefoxCache='rm -fr ~/.cache/mozilla/firefox/*/cache2/*/'
+
+function _BrownNoise() {
+    case "${1:-}" in
+        kill)
+            pkill -f "Brown-Noise---Thunderstorm-Sounds"
+            ;;
+        ply)
+            bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
+            ;;
+        *)
+            echo "ply|kill"
+            return 1
+            ;;
+    esac
+}
+
+function gid() {
+	local _DIFFF
+	if ! _DIFFF=$(git diff --color=never "$@" 2>/dev/null); then
+	  printf "diff failed\n" >&2
+	  return 1
+	fi
+	printf "%s\n" "$_DIFFF" | bat --language=diff --style=plain --paging=always
+}
+
+function _STATUS() {
+	echo $?
+}
+
+function _gatewayPortal(){
+	firefox $(awk 'NR==2 {print $1}' < /proc/net/arp)
+	# firefox $(netdig g | sed -n 1p | awk '{print $3}')
+}
+function _wanip() (
+	curl ifconfig.me/all
+)
+
+function _ipinfo() {
+	curl ipinfo.io/"$1"
+	printf "\n"
+}
+function _idle() {
+	systemd-inhibit --what=idle sleep infinity
+}
+
+function _bh() {
+	"$@" >/dev/null 2>&1 &
+}
+
+function _mkdircd() {
+	[[ -z "$1" ]] && return 1
+	mkdir "$1"
+	cd "$1"
+}
+function _stg() {
+    case $1 in
+    sway) 	 $EDITOR ~/.config/sway/config;;
+    nvim) 	 $EDITOR ~/.config/nvim/init.lua;;
+    zsh)  	 $EDITOR ~/.zshrc;;
+    bash)  	 $EDITOR ~/.bashrc;;
+    alias) 	 $EDITOR ~/.config/zsh/zsh_alias;;
+    fun) 	 $EDITOR ~/projects/shell-functions;;
+    todo) 	 $EDITOR ~/.local/temp/todo.txt;;
+	temp)
+			 if [ -f ~/.local/temp/temp.txt ]; then
+			 	rm ~/.local/temp/temp.txt
+			 fi
+			 $EDITOR ~/.local/temp/temp.txt;;
+	firefox) $EDITOR ~/.config/mozilla/firefox/hrwn26ht.default-release/user.js;;
+	*)		 cat ~/temp/stgError.txt;;
+    esac
+}
+
+function _vpn() {
+    case $1 in
+   c-on)      sudo systemctl start   wg-quick@wgcf;;
+   c-off)     sudo systemctl stop    wg-quick@wgcf;;
+   p-on)	  sudo systemctl start   wg-quick@usProton;;
+   p-off)     sudo systemctl stop    wg-quick@usProton;;
+   p-restart) sudo systemctl restart wg-quick@usProton;;
+   p-status)  sudo systemctl status  wg-quick@usProton;;
+   c-status)  sudo systemctl status  wg-quick@wgcf;;
+   c-restart) sudo systemctl restart wg-quick@wgcf;;
+   *)		  printf "p-on | c-on | p-off | c-off\n"
+    esac
+}
+function _sdu() {
+	local toList location err=false
+	if [[ -z $1 ]]; then
+		location=$(pwd)
+		err=true
+	else
+		location=$1
+	fi
+	if [[ -z $2 ]]; then
+		toList=-0
+		err=true
+	else
+		toList="$2"
+	fi
+	[[ ! -e "$location" ]] && {	echo "path not found" >&2; return 1;}
+	[[ $err = true ]] && echo "sdu {path} {how many to list}"
+	du -h -d 1 "$location" 2>/dev/null | sort -rh | head -n "$toList"
+}
+
+export PYTHON_HISTORY=/dev/null
+export GITHUB_TOKEN=""
+export GIT_CONFIG_GLOBAL=~/.config/git/.gitconfig
+export EDITOR=$(which nvim)
+export interface=wlp2s0
+export RUSTUP_HOME="/home/romeo/opt/rust/.rustup"
+export CARGO_HOME="/home/romeo/opt/rust/.cargo"
+export HISTFILE="/home/romeo/.cache/.bash_history"
+export HISTSIZE=1000
+export HISTFILESIZE=2000
+for file in ~/projects/shell-functions/*.sh; do
+    source "$file"
+done
