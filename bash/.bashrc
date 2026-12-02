@@ -7,9 +7,12 @@ fi
 export PATH="/home/romeo/opt/rust/.cargo/bin:$PATH"
 
 alias reload='source ~/.bashrc'
-alias ls='ls --color'
+alias ls='ls --color=auto'
 alias lsa='ls -A --color'
+alias l.='ls -d .* --color=auto'
+alias ll='ls -lh --color=auto'
 alias lla='ls -Alh --color'
+alias ll.='ls -lhd .* --color=auto'
 alias gis='git status'
 alias gic='git commit -a'
 alias bp='cat /sys/class/power_supply/BAT1/capacity'
@@ -25,7 +28,7 @@ function _BrownNoise() {
             pkill -f "Brown-Noise---Thunderstorm-Sounds"
             ;;
         ply)
-            bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
+            _bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
             ;;
         *)
             echo "ply|kill"
@@ -34,7 +37,7 @@ function _BrownNoise() {
     esac
 }
 
-function gid() {
+function _gid() {
 	local _DIFFF
 	if ! _DIFFF=$(git diff --color=never "$@" 2>/dev/null); then
 	  printf "diff failed\n" >&2
@@ -74,20 +77,19 @@ function _mkdircd() {
 }
 function _stg() {
     case $1 in
-    sway) 	 $EDITOR ~/.config/sway/config;;
-    nvim) 	 $EDITOR ~/.config/nvim/init.lua;;
-    zsh)  	 $EDITOR ~/.zshrc;;
-    bash)  	 $EDITOR ~/.bashrc;;
-    alias) 	 $EDITOR ~/.config/zsh/zsh_alias;;
-    fun) 	 $EDITOR ~/projects/shell-functions;;
-    todo) 	 $EDITOR ~/.local/temp/todo.txt;;
-	temp)
-			 if [ -f ~/.local/temp/temp.txt ]; then
-			 	rm ~/.local/temp/temp.txt
-			 fi
-			 $EDITOR ~/.local/temp/temp.txt;;
-	firefox) $EDITOR ~/.config/mozilla/firefox/hrwn26ht.default-release/user.js;;
-	*)		 cat ~/temp/stgError.txt;;
+    sway) 	  $EDITOR ~/.config/sway/config;;
+    nvim) 	  $EDITOR ~/.config/nvim/init.lua;;
+    zsh)  	  $EDITOR ~/.zshrc;;
+    bash)  	  $EDITOR ~/.bashrc;;
+    alias) 	  $EDITOR ~/.config/zsh/zsh_alias;;
+    fun) 	  $EDITOR ~/projects/shell-functions;;
+    todo) 	  $EDITOR ~/.local/temp/todo.txt;;
+	temp)     if [ -f ~/.local/temp/temp.txt ]; then
+				rm ~/.local/temp/temp.txt
+			  fi
+			  $EDITOR ~/.local/temp/temp.txt;;
+	firefox)  $EDITOR ~/.config/mozilla/firefox/hrwn26ht.default-release/user.js;;
+	*)		  cat ~/temp/stgError.txt;;
     esac
 }
 
@@ -124,7 +126,6 @@ function _sdu() {
 }
 
 export PYTHON_HISTORY=/dev/null
-export GITHUB_TOKEN=""
 export GIT_CONFIG_GLOBAL=~/.config/git/.gitconfig
 export EDITOR=$(which nvim)
 export interface=wlp2s0
