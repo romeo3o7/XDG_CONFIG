@@ -13,22 +13,25 @@ alias l.='ls -d .* --color=auto'
 alias ll='ls -lh --color=auto'
 alias lla='ls -Alh --color'
 alias ll.='ls -lhd .* --color=auto'
-alias gis='git status'
-alias gic='git commit -a'
-alias bp='cat /sys/class/power_supply/BAT1/capacity'
+alias bat='bat --style=plain --paging=always'
+alias ,git='printf ",gis:status\n,gic:commit -a\n,gil:log,,gid:diff HEAD\n,gia:add .\n"'
+alias ,gis='git status'
+alias ,gil='git log | bat'
+alias ,gic='git commit -a'
+alias ,gia='git add .'
 alias v-record='wf-recorder --audio=alsa_output.pci-0000_03_00.6.analog-stereo.monitor \
 	-c h264_vaapi -d /dev/dri/renderD128 -f /home/romeo/videos/recording/recording-$(date +%Y%m%d_%H%M%S).mkv'
 alias removeTemp="rm -fr ~/.config/mozilla/firefox//hrwn26ht.default-release/storage/default/*userContextId=6*; \
 sqlite3 ~/.config/mozilla/firefox/hrwn26ht.default-release/cookies.sqlite \"DELETE FROM moz_cookies WHERE originAttributes LIKE '%userContextId=6%';\" "
 alias clearFirefoxCache='rm -fr ~/.cache/mozilla/firefox/*/cache2/*/'
 
-function _BrownNoise() {
+function ,BrownNoise() {
     case "${1:-}" in
         kill)
             pkill -f "Brown-Noise---Thunderstorm-Sounds"
             ;;
         ply)
-            _bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
+            ,bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
             ;;
         *)
             echo "ply|kill"
@@ -37,45 +40,45 @@ function _BrownNoise() {
     esac
 }
 
-function _gid() {
+function ,gid() {
 	local _DIFFF
-	if ! _DIFFF=$(git diff --color=never "$@" 2>/dev/null); then
+	if ! _DIFFF=$(git diff HEAD --color=never "$@" 2>/dev/null); then
 	  printf "diff failed\n" >&2
 	  return 1
 	fi
-	printf "%s\n" "$_DIFFF" | bat --language=diff --style=plain --paging=always
+	printf "%s\n" "$_DIFFF" | bat --language=diff
 }
 
-function _STATUS() {
+function ,STATUS() {
 	echo $?
 }
 
-function _gatewayPortal(){
+function ,gatewayPortal(){
 	firefox $(awk 'NR==2 {print $1}' < /proc/net/arp)
 	# firefox $(netdig g | sed -n 1p | awk '{print $3}')
 }
-function _wanip() (
+function ,wanip() (
 	curl ifconfig.me/all
 )
 
-function _ipinfo() {
+function ,ipinfo() {
 	curl ipinfo.io/"$1"
 	printf "\n"
 }
-function _idle() {
+function ,idle() {
 	systemd-inhibit --what=idle sleep infinity
 }
 
-function _bh() {
+function ,bh() {
 	"$@" >/dev/null 2>&1 &
 }
 
-function _mkdircd() {
+function ,mkdircd() {
 	[[ -z "$1" ]] && return 1
 	mkdir "$1"
 	cd "$1"
 }
-function _stg() {
+function ,stg() {
     case $1 in
     sway) 	  $EDITOR ~/.config/sway/config;;
     nvim) 	  $EDITOR ~/.config/nvim/init.lua;;
@@ -93,7 +96,7 @@ function _stg() {
     esac
 }
 
-function _vpn() {
+function ,vpn() {
     case $1 in
    c-on)      sudo systemctl start   wg-quick@wgcf;;
    c-off)     sudo systemctl stop    wg-quick@wgcf;;
@@ -106,7 +109,7 @@ function _vpn() {
    *)		  printf "p-on | c-on | p-off | c-off\n"
     esac
 }
-function _sdu() {
+function ,sdu() {
 	local toList location err=false
 	if [[ -z $1 ]]; then
 		location=$(pwd)
@@ -137,3 +140,4 @@ export HISTFILESIZE=2000
 for file in ~/projects/shell-functions/*.sh; do
     source "$file"
 done
+source ~/.config/bash/.secret.sh
