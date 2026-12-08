@@ -28,7 +28,7 @@ set $menu rofi
 #
 
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg ~/image/wallpaper/* fill
+# output * bg ~/image/wallpaper/* fill
 #
 
 # Example configuration:
@@ -181,6 +181,9 @@ client.focused #000000 #000000 #ffffff #000000 #000000
 
     # Move focus to the parent container
     bindsym $mod+a focus parent
+
+    # Move focus to the child container
+    bindsym $mod+d focus child
 #
 # Scratchpad:
 #
@@ -253,7 +256,7 @@ bar {
 
     # When the status_command prints a new line to stdout, swaybar updates.
 	status_command /home/romeo/.config/sway/status.sh
-	mode hide
+	# mode hide
     colors {
         statusline #ffffff
         background #000000

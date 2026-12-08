@@ -7,8 +7,8 @@
 !mozilla
 !mozilla/
 !mozilla/firefox
-!mozilla/firefox/jq48sp2g.default-release
-!mozilla/firefox/jq48sp2g.default-release/user.js
+!mozilla/firefox/nqd06ncs.default-release
+!mozilla/firefox/nqd06ncs.default-release/user.js
 !nvim
 !nvim/*
 !nvim/lua
