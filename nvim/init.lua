@@ -20,7 +20,32 @@ vim.pack.add({
 
 require("mini.files").setup()
 require("gitsigns").setup()
-vim.cmd.colorscheme("catppuccin")
+vim.cmd.colorscheme("slate")
+
+-- Main editor background for the active window
+vim.api.nvim_set_hl(0, "Normal", { bg = "#000000" })
+-- Background for inactive split windows
+vim.api.nvim_set_hl(0, "NormalNC", { bg = "#000000" })
+-- Empty area below the end of the file (the '~' lines)
+vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "#000000" })
+-- Matching parentheses, brackets, and braces when your cursor touches one
+vim.api.nvim_set_hl(0, "MatchParen", { bg = "#333333", fg = "#ffffff", bold = true })
+-- Active window status bar at the bottom (dark gray background, light gray text)
+vim.api.nvim_set_hl(0, "StatusLine", { bg = "#1c1c1c", fg = "#cccccc" })
+-- Inactive split window status bar
+vim.api.nvim_set_hl(0, "StatusLineNC", { bg = "#111111", fg = "#666666" })
+-- Highlighted text selection in Visual mode (dark slate blue)
+vim.api.nvim_set_hl(0, "Visual", { bg = "#264f78" })
+-- Error messages at the bottom like "No write since last change" (soft red text)
+vim.api.nvim_set_hl(0, "ErrorMsg", { fg = "#ff6b6b", bg = "none", bold = true })
+-- Mode indicators at the bottom left (like -- INSERT -- or -- VISUAL --)
+vim.api.nvim_set_hl(0, "ModeMsg", { fg = "#98c379", bold = true })
+-- All matching search results after pressing Enter (subtle blue-gray background)
+vim.api.nvim_set_hl(0, "Search", { bg = "#2c3e50", fg = "#ffffff" })
+-- The exact search match your cursor is currently resting on (warm yellow highlight)
+vim.api.nvim_set_hl(0, "CurSearch", { bg = "#e5c07b", fg = "#000000", bold = true })
+-- Live incremental search match while you are still typing after '/'
+vim.api.nvim_set_hl(0, "IncSearch", { bg = "#e5c07b", fg = "#000000", bold = true })
 -- ============================================================
 -- Clipboard — only explicit yank/cut hits the system clipboard
 -- ============================================================
