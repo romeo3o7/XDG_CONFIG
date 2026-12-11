@@ -24,29 +24,24 @@ alias v-record='wf-recorder --audio=alsa_output.pci-0000_03_00.6.analog-stereo.m
 alias removeTemp="rm -fr ~/.config/mozilla/firefox//hrwn26ht.default-release/storage/default/*userContextId=6*; \
 sqlite3 ~/.config/mozilla/firefox/hrwn26ht.default-release/cookies.sqlite \"DELETE FROM moz_cookies WHERE originAttributes LIKE '%userContextId=6%';\" "
 alias clearFirefoxCache='rm -fr ~/.cache/mozilla/firefox/*/cache2/*/'
+alias removeBraveTempContainers='find ~/.config/BraveSoftware/Brave-Origin/Default/Storage/ext/containers/* -maxdepth 0 ! -name "E93684865FC6" -exec rm -fr {} +'
 
-function ,BrownNoise() {
-    case "${1:-}" in
-        kill)
-            pkill -f "Brown-Noise---Thunderstorm-Sounds"
-            ;;
-        ply)
-            ,bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
-            ;;
-        *)
-            echo "ply|kill"
-            return 1
-            ;;
-    esac
+function PlybrownNoise() {
+	pkill -f "pWbxeTYEc84" || \
+	,bh mpv --no-video --loop=inf "$HOME/music/brownNoise/Brown-Noise---Thunderstorm-Sounds,-Loopable [pWbxeTYEc84].opus"
 }
 
 function ,gid() {
-	local _DIFFF
-	if ! _DIFFF=$(git diff HEAD --color=never "$@" 2>/dev/null); then
+	local DIFFF
+	if ! DIFFF=$(git diff HEAD --color=never "$@" 2>/dev/null); then
 	  printf "diff failed\n" >&2
 	  return 1
 	fi
-	printf "%s\n" "$_DIFFF" | bat --language=diff
+	if [[ -z $DIFFF ]]; then
+		printf "%s\n" "No Changes"
+		return 1
+	fi
+	printf "%s\n" "$DIFFF" | bat --language=diff
 }
 
 function ,STATUS() {
@@ -57,9 +52,9 @@ function ,gatewayPortal(){
 	firefox $(awk 'NR==2 {print $1}' < /proc/net/arp)
 	# firefox $(netdig g | sed -n 1p | awk '{print $3}')
 }
-function ,wanip() (
+function ,wanip() {
 	curl ifconfig.me/all
-)
+}
 
 function ,ipinfo() {
 	curl ipinfo.io/"$1"
@@ -69,9 +64,9 @@ function ,idle() {
 	systemd-inhibit --what=idle sleep infinity
 }
 
-function ,bh() {
+function ,bh() (
 	"$@" >/dev/null 2>&1 &
-}
+)
 
 function ,mkdircd() {
 	[[ -z "$1" ]] && return 1
@@ -80,6 +75,7 @@ function ,mkdircd() {
 }
 function ,stg() {
     case $1 in
+	config)   $EDITOR ~/.config;;
     sway) 	  $EDITOR ~/.config/sway/config;;
     nvim) 	  $EDITOR ~/.config/nvim/init.lua;;
     zsh)  	  $EDITOR ~/.zshrc;;
@@ -91,7 +87,7 @@ function ,stg() {
 				rm ~/.local/temp/temp.txt
 			  fi
 			  $EDITOR ~/.local/temp/temp.txt;;
-	firefox)  $EDITOR ~/.config/mozilla/firefox/hrwn26ht.default-release/user.js;;
+	firefox)  $EDITOR ~/.config/mozilla/firefox/nqd06ncs.default-release/user.js;;
 	*)		  cat ~/temp/stgError.txt;;
     esac
 }
@@ -140,4 +136,3 @@ export HISTFILESIZE=2000
 for file in ~/projects/shell-functions/*.sh; do
     source "$file"
 done
-source ~/.config/bash/.secret.sh
