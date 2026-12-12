@@ -52,9 +52,9 @@ function ,gatewayPortal(){
 	firefox $(awk 'NR==2 {print $1}' < /proc/net/arp)
 	# firefox $(netdig g | sed -n 1p | awk '{print $3}')
 }
-function ,wanip() {
+function ,wanip() (
 	curl ifconfig.me/all
-}
+)
 
 function ,ipinfo() {
 	curl ipinfo.io/"$1"
@@ -80,15 +80,11 @@ function ,stg() {
     nvim) 	  $EDITOR ~/.config/nvim/init.lua;;
     zsh)  	  $EDITOR ~/.zshrc;;
     bash)  	  $EDITOR ~/.bashrc;;
-    alias) 	  $EDITOR ~/.config/zsh/zsh_alias;;
     fun) 	  $EDITOR ~/projects/shell-functions;;
     todo) 	  $EDITOR ~/.local/temp/todo.txt;;
-	temp)     if [ -f ~/.local/temp/temp.txt ]; then
-				rm ~/.local/temp/temp.txt
-			  fi
-			  $EDITOR ~/.local/temp/temp.txt;;
+	temp)     $EDITOR -c "setlocal buftype=nofile bufhidden=wipe noswapfile";;
 	firefox)  $EDITOR ~/.config/mozilla/firefox/nqd06ncs.default-release/user.js;;
-	*)		  cat ~/temp/stgError.txt;;
+	*)		  echo   "config\nsway\nnvim\nzsh\nbash\nfun\ntodo\ntemp\nfirefox" ;;
     esac
 }
 

@@ -29,7 +29,7 @@ get_status()
 		"RAM USED: $(( (__tottal - __available - __gpucache) / 1024 ))" \
 		"Local IP: ${__addr:-N/A}" \
 		"Interface: ${__iface:-N/A}" \
-		"Global network status: $__internet"
+		"Network status: $__internet"
 }
 
 while true; do
