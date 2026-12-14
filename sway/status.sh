@@ -27,9 +27,9 @@ get_status()
 		"$(date +'%a, %b %d at %I:%M %p')" \
 		"BAT: ${__bat:-N/A}%" \
 		"RAM USED: $(( (__tottal - __available - __gpucache) / 1024 ))" \
-		"Local IP: ${__addr:-N/A}" \
-		"Interface: ${__iface:-N/A}" \
-		"Network status: $__internet"
+		"IP: ${__addr:-N/A}" \
+		"IFACE: ${__iface:-N/A}" \
+		"Internet: $__internet"
 }
 
 while true; do
